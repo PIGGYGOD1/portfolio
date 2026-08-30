@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Press Start 2P", monospace;
+  
+  --color-grass: #5D8A3C;
+  --color-grass-light: #7CB95A;
+  --color-dirt: #8B6340;
+  --color-stone: #7D7D7D;
+  --color-wood: #A0714F;
+  --color-wood-dark: #6B4A2D;
+  --color-nether-red: #C0392B;
+  --color-lava: #E67E22;
+  --color-lava-bright: #F39C12;
+  --color-end-purple: #7D26CD;
+  --color-end-light: #A855F7;
+  --color-end-dark: #0D0018;
+  --color-cream: #FDF6E3;
+  --color-charcoal: #0B0B0B;
+  --color-charcoal-2: #141414;
+  --color-charcoal-3: #1E1E1E;
+}
+
+/* Custom CSS Variables */
+:root {
+  --font-body: 'Outfit', sans-serif;
+  --font-pixel: 'Press Start 2P', monospace;
+}
+
+body {
+  font-family: var(--font-body);
+  background: #09090b;
+  color: #fafafa;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  image-rendering: auto;
+  cursor: crosshair;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Minecraft themed scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-grass);
+  border: 2px solid #09090b;
+  border-radius: 4px;
+}
+
+/* Modern Glassmorphic Card */
+.glass-card {
+  background: rgba(20, 20, 20, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Background Blur Nodes */
+.blur-node {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+  transition: all 1s ease-in-out;
+}
+
+/* Dimension Portal Transitions */
+.dimension-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.portal-ring {
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(168, 85, 247, 0.95) 0%,
+    rgba(93, 138, 60, 0.9) 50%,
+    rgba(9, 9, 11, 1) 100%
+  );
+  transform: translate(-50%, -50%);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transition: width 0.7s cubic-bezier(0.25, 1, 0.5, 1), height 0.7s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s;
+}
+
+.portal-active .portal-ring {
+  width: 250vmax;
+  height: 250vmax;
+  opacity: 0;
+  transition: width 0.8s ease-in, height 0.8s ease-in, opacity 0.4s 0.6s;
+}
+
+/* Minecraft UI Slot utilities */
+.minecraft-slot {
+  background-color: #2b2b2b;
+  border: 3px solid;
+  border-color: #171717 #4b4b4b #4b4b4b #171717;
+  box-shadow: inset 2px 2px 0 rgba(0,0,0,0.4);
+  image-rendering: pixelated;
+  transition: all 0.2s ease-out;
+}
+
+.minecraft-slot.active {
+  border-color: var(--color-grass-light) var(--color-grass) var(--color-grass) var(--color-grass-light);
+  box-shadow: 0 0 12px rgba(124, 185, 90, 0.6);
+  background-color: #3b3b3b;
+}
+
+.minecraft-container {
+  background-color: rgba(30, 30, 30, 0.6);
+  backdrop-filter: blur(8px);
+  border: 3px solid #4a4a4a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.pixel-border {
+  --pb: 3px;
+  box-shadow:
+    var(--pb) 0 0 0 var(--border-color, #000),
+    -var(--pb) 0 0 0 var(--border-color, #000),
+    0 var(--pb) 0 0 0 var(--border-color, #000),
+    0 -var(--pb) 0 0 0 var(--border-color, #000);
+}
+
+.minecraft-button {
+  background-color: rgba(45, 45, 45, 0.85);
+  border: 3px solid;
+  border-color: #555 #222 #222 #555;
+  color: #e0e0e0;
+  text-shadow: 1px 1px 0px #111;
+  image-rendering: pixelated;
+  transition: all 0.15s ease-out;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.minecraft-button:hover:not(:disabled) {
+  background-color: #333333;
+  color: #ffffa0;
+  border-color: #666 #111 #111 #666;
+  text-shadow: 1px 1px 0px #000;
+  transform: translateY(-2px);
+}
+
+.minecraft-button:active:not(:disabled) {
+  background-color: #222222;
+  border-color: #111 #555 #555 #111;
+  transform: translateY(0);
+}
+
+/* Float Animation */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(0.5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.floating-block {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes lava-flow {
+  0% { background-position: 0 0; }
+  105% { background-position: 30px 30px; }
+}
+
+.flowing-lava {
+  background: repeating-linear-gradient(45deg, #c0392b, #d35400 8px, #e67e22 16px, #f39c12 24px);
+  background-size: 30px 30px;
+  animation: lava-flow 3s linear infinite;
+}
